@@ -16,7 +16,7 @@ song{
 
 
 lyrics{
- String lyrics
+ Text lyrics
  String url
 }
 
