@@ -58,27 +58,76 @@ Document the entire design process, including code comments, to facilitate under
 ```mermaid
 erDiagram
 
-song ||--o| lyrics : has
+   songs {
+        string url PK
+        string name
+        string artist
+        string spot_id
+        int cluster
+    }
 
-song{
- String url
- String name
- String artist
- Vector embedding
-}
+   lyrics {
+        text lyrics
+        string url PK
+    }
+
+    spotify_user {
+        string user_id PK
+        string display_name
+    }
+
+    user_songs {
+        string user_id PK
+        string url PK
+    }
+
+    oath_flow {
+        string user_id PK
+        string access_token
+        string token_type
+        int expires_in
+        string scope
+        bigint expires_at
+        string refresh_token
+    }
+
+    open_ai_data {
+        string url PK
+        vector embedding
+        text summary
+        vector summary_embedding
+    }
 
 
-lyrics{
- Text lyrics
- String url
-}
+    cluster_info {
+        string user_id
+        int cluster
+        string title
+        string description
+    }
+    cluster_info {
+        string user_id PK
+        int cluster PK
+    }
 
-song_not_found{
- String name
- String artist
- String error
- String url
-}
+    not_found {
+        string name
+        string artist
+        string error
+        string url PK
+        string spot_id
+    }
+
+    spotify_song_info {
+        string spot_id PK
+    }
+
+    oath_flow ||--o{ spotify_user : "user_id references"
+    lyrics ||--o{ songs : "url references"
+    open_ai_data ||--o{ songs : "url references"
+    user_songs ||--o{ songs : "url references"
+    user_songs ||--o{ spotify_user : "user_id references"
+
 
 
 ```
